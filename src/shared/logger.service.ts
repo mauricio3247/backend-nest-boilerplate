@@ -1,6 +1,6 @@
 import { Injectable, LoggerService as ILoggerService, Inject, ConsoleLogger, Scope } from "@nestjs/common";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { ALS_TOKEN } from "./symbol";
+import { ALS_TOKEN } from "./constants/symbol";
 
 @Injectable({scope: Scope.TRANSIENT})
 export class LoggerService extends ConsoleLogger {
@@ -16,9 +16,18 @@ export class LoggerService extends ConsoleLogger {
     super.log({content: message,  context, requestId });
   }
 
-  error(message: string, context?: string | object) {
+  error(message: any, context?: string | object) {
     const requestId = this.als.getStore()?.['requestId'];
-    super.error(message, { context, requestId });
+    const timestamp = new Date().toISOString();
+    const logObject = {
+      level: 'error',
+      timestamp,
+      message: message instanceof Error ? message.message : message,
+      context,
+      requestId,
+      ...(message instanceof Error && { stack: message.stack }),
+    };
+    super.error(logObject);
   }
 
   warn(message: string, context?: string | object) {

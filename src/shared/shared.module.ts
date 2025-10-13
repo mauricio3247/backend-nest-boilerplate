@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { LoggerService } from "./logger.service";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { ALS_TOKEN } from "./symbol";
+import { ALS_TOKEN } from "./constants/symbol";
 
 @Module({
   imports: [],

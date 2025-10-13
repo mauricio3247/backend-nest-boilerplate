@@ -2,7 +2,7 @@ import { Injectable, NestMiddleware, Inject } from '@nestjs/common';
 import { Request, Response, NextFunction } from 'express';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { v4 } from 'uuid';
-import { ALS_TOKEN } from './symbol';
+import { ALS_TOKEN } from './constants/symbol';
 
 @Injectable()
 export class ContextRequestMiddleware implements NestMiddleware {
