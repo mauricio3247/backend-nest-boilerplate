@@ -1,6 +1,6 @@
 import { Injectable, LoggerService as ILoggerService, Inject, ConsoleLogger, Scope } from "@nestjs/common";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { ALS_TOKEN } from "./constants/symbol";
+import { ALS_TOKEN } from "../constants/symbol";
 
 @Injectable({scope: Scope.TRANSIENT})
 export class LoggerService extends ConsoleLogger {

@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { LoggerService } from './shared/logger.service';
+import { LoggerService } from './shared/logger/logger.service';
 import { ErrorAppService } from './shared/error/error-app.service';
 
 describe('AppController', () => {

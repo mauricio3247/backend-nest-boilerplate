@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { LoggerService } from './shared/logger.service';
+import { LoggerService } from './shared/logger/logger.service';
 import { ALS_TOKEN } from './shared/constants/symbol';
 
 async function bootstrap() {

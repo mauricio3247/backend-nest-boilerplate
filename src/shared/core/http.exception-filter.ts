@@ -8,9 +8,9 @@ import {
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { LoggerService } from './logger.service';
-import { ErrorApp } from './error/error-app';
-import { ALS_TOKEN } from './constants/symbol';
+import { LoggerService } from '../logger/logger.service';
+import { ErrorApp } from '../error/error-app';
+import { ALS_TOKEN } from '../constants/symbol';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
