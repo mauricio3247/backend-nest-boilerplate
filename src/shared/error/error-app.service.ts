@@ -1,25 +1,39 @@
-import { Injectable } from "@nestjs/common";
-import { ErrorApp } from "./error-app";
-import { ErrorCode } from "./error-codes";
+import { Injectable } from '@nestjs/common';
+import { ErrorApp, ErrorContext } from './error-app';
+import { ErrorCode } from './error-codes';
 
 @Injectable()
 export class ErrorAppService {
-  /**
-   * Crea una instancia de ErrorApp con el código de error especificado.
-   * @param errorCode El código de error predefinido.
-   * @param message Mensaje opcional para el error.
-   * @param details Detalles adicionales para logging (no expuestos en la respuesta).
-   * @returns Instancia de ErrorApp.
-   */
-  createError(errorCode: ErrorCode, message?: string, details?: any): ErrorApp {
-    return new ErrorApp(errorCode, message, details);
+  throw(
+    errorCode: ErrorCode,
+    message?: string,
+    context?: ErrorContext,
+    cause?: Error,
+  ): never {
+    throw new ErrorApp(errorCode, message, context, cause);
   }
 
-  /**
-   * Método para extender códigos de error si es necesario en el futuro.
-   * Por ahora, usa los códigos predefinidos.
-   */
-  // addErrorCode(code: string, status: number, errorCode: string): void {
-  //   // Implementación futura para extensibilidad
-  // }
+  badRequest(message: string, context?: ErrorContext): never {
+    throw new ErrorApp('GENERIC_BAD_REQUEST', message, context);
+  }
+
+  unauthorized(message = 'Unauthorized', context?: ErrorContext): never {
+    throw new ErrorApp('GENERIC_UNAUTHORIZED', message, context);
+  }
+
+  forbidden(message = 'Forbidden', context?: ErrorContext): never {
+    throw new ErrorApp('GENERIC_FORBIDDEN', message, context);
+  }
+
+  notFound(resource: string, context?: ErrorContext): never {
+    throw new ErrorApp('RESOURCE_NOT_FOUND', `${resource} not found`, context);
+  }
+
+  conflict(message: string, context?: ErrorContext): never {
+    throw new ErrorApp('GENERIC_CONFLICT', message, context);
+  }
+
+  internal(message = 'Internal Server Error', context?: ErrorContext, cause?: Error): never {
+    throw new ErrorApp('GENERIC_INTERNAL_SERVER', message, context, cause);
+  }
 }
