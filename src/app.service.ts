@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerService } from './shared/logger/logger.service';
-import { ErrorAppService } from './shared/error/error-app.service';
+import { LoggerService } from '@shared/logger/logger.service';
+import { ErrorAppService } from '@shared/error/error-app.service';
 
 @Injectable()
 export class AppService {
