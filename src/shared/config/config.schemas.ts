@@ -39,6 +39,9 @@ export const ConfigSchema = z.object({
   EMAIL_USER: z.string().optional(),
   EMAIL_PASS: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
+
+  // MongoDB
+  MONGODB_URI: z.string().default('mongodb://localhost:27017/apptest'),
 });
 
 /**
