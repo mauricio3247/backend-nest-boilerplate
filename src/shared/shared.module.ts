@@ -4,6 +4,7 @@ import { ALS_TOKEN } from './constants/symbol';
 import { ErrorModule } from './error/error.module';
 import { LoggerService } from './logger/logger.service';
 import { ConfigModule } from './config/config.module';
+import { HttpConnectorService } from './http-conector/http-conector.service';
 
 @Global()
 @Module({
@@ -14,7 +15,8 @@ import { ConfigModule } from './config/config.module';
       useValue: new AsyncLocalStorage<{ requestId: string | string[] }>(),
     },
     LoggerService,
+    HttpConnectorService,
   ],
-  exports: [ALS_TOKEN, ErrorModule, LoggerService, ConfigModule],
+  exports: [ALS_TOKEN, ErrorModule, LoggerService, ConfigModule, HttpConnectorService],
 })
 export class SharedModule {}

@@ -13,7 +13,7 @@ export class AppService {
     this.logger.setContext('AppService');
   }
 
-  getHello() {
+  async getHello() {
     this.logger.log('Hello world');
     const version = this.configService.get('APP_VERSION');
     const name = this.configService.get('APP_NAME');
