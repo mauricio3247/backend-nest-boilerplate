@@ -14,17 +14,11 @@ import { HttpExceptionFilter } from './shared/core/http.exception-filter';
       provide: APP_FILTER,
       useClass: HttpExceptionFilter,
     },
-    AppService],
+    AppService,
+  ],
 })
 export class AppModule implements NestModule {
-
-
-  configure(
-    consumer: MiddlewareConsumer,
-  ) {
-    consumer
-      .apply(ContextRequestMiddleware)
-      .forRoutes('*');
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(ContextRequestMiddleware).forRoutes('*');
   }
-
 }

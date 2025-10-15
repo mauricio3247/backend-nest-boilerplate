@@ -1,14 +1,13 @@
-import { Global, Module } from "@nestjs/common";
-import { AsyncLocalStorage } from "node:async_hooks";
-import { ALS_TOKEN } from "./constants/symbol";
-import { ErrorModule } from "./error/error.module";
-import { LoggerService } from "./logger/logger.service";
+import { Global, Module } from '@nestjs/common';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { ALS_TOKEN } from './constants/symbol';
+import { ErrorModule } from './error/error.module';
+import { LoggerService } from './logger/logger.service';
+import { ConfigModule } from './config/config.module';
 
 @Global()
 @Module({
-  imports: [
-    ErrorModule,
-  ],
+  imports: [ErrorModule, ConfigModule],
   providers: [
     {
       provide: ALS_TOKEN,
@@ -16,6 +15,6 @@ import { LoggerService } from "./logger/logger.service";
     },
     LoggerService,
   ],
-  exports: [ALS_TOKEN, ErrorModule, LoggerService],
+  exports: [ALS_TOKEN, ErrorModule, LoggerService, ConfigModule],
 })
-export class SharedModule { }
+export class SharedModule {}

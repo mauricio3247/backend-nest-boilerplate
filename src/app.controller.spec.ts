@@ -10,11 +10,7 @@ describe('AppController', () => {
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
       controllers: [AppController],
-      providers: [
-        AppService,
-        LoggerService,
-        ErrorAppService,
-      ],
+      providers: [AppService, LoggerService, ErrorAppService],
     }).compile();
 
     appController = app.get<AppController>(AppController);

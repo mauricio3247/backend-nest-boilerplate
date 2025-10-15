@@ -6,9 +6,9 @@ import { ALS_TOKEN } from '../constants/symbol';
 
 @Injectable()
 export class ContextRequestMiddleware implements NestMiddleware {
-
   constructor(
-    @Inject(ALS_TOKEN) private readonly als: AsyncLocalStorage<{ requestId: string | string[] }>,
+    @Inject(ALS_TOKEN)
+    private readonly als: AsyncLocalStorage<{ requestId: string | string[] }>,
   ) {}
 
   use(req: Request, res: Response, next: NextFunction) {

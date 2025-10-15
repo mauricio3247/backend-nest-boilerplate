@@ -41,29 +41,38 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
       this.logger.error(
         `ErrorApp: ${message}`,
-        JSON.stringify({
-          errorCode: exception.errorCode,
-          code,
-          httpStatus: statusCode,
-          context: exception.context,
-          path: request.url,
-          method: request.method,
-          requestId,
-          stack: exception.stack,
-          cause: exception.cause?.message,
-        }, null, 2),
+        JSON.stringify(
+          {
+            errorCode: exception.errorCode,
+            code,
+            httpStatus: statusCode,
+            context: exception.context,
+            path: request.url,
+            method: request.method,
+            requestId,
+            stack: exception.stack,
+            cause: exception.cause?.message,
+          },
+          null,
+          2,
+        ),
       );
     } else if (exception instanceof HttpException) {
       statusCode = exception.getStatus();
       const exceptionResponse = exception.getResponse();
       code = HttpStatus[statusCode] || 'UNKNOWN_ERROR';
-      message = typeof exceptionResponse === 'string'
-        ? exceptionResponse
-        : (exceptionResponse as any).message || exception.message;
+      message =
+        typeof exceptionResponse === 'string'
+          ? exceptionResponse
+          : (exceptionResponse as any).message || exception.message;
 
       this.logger.warn(
         `HttpException: ${message}`,
-        JSON.stringify({ statusCode, path: request.url, method: request.method, requestId }, null, 2),
+        JSON.stringify(
+          { statusCode, path: request.url, method: request.method, requestId },
+          null,
+          2,
+        ),
       );
     } else {
       statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
@@ -72,13 +81,17 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
       this.logger.error(
         'Unhandled Exception',
-        JSON.stringify({
-          error: exception instanceof Error ? exception.message : exception,
-          path: request.url,
-          method: request.method,
-          requestId,
-          stack: exception instanceof Error ? exception.stack : undefined,
-        }, null, 2),
+        JSON.stringify(
+          {
+            error: exception instanceof Error ? exception.message : exception,
+            path: request.url,
+            method: request.method,
+            requestId,
+            stack: exception instanceof Error ? exception.stack : undefined,
+          },
+          null,
+          2,
+        ),
       );
     }
 

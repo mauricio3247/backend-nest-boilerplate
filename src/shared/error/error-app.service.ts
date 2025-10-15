@@ -33,7 +33,11 @@ export class ErrorAppService {
     throw new ErrorApp('GENERIC_CONFLICT', message, context);
   }
 
-  internal(message = 'Internal Server Error', context?: ErrorContext, cause?: Error): never {
+  internal(
+    message = 'Internal Server Error',
+    context?: ErrorContext,
+    cause?: Error,
+  ): never {
     throw new ErrorApp('GENERIC_INTERNAL_SERVER', message, context, cause);
   }
 }
