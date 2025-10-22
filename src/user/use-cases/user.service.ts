@@ -1,18 +1,11 @@
-import { Injectable } from "@nestjs/common";
-import { UserRepository } from "../infra/user.repository";
+import { Injectable } from '@nestjs/common';
+import { UserRepository } from '../infra/user.repository';
 
 @Injectable()
 export class UserService {
+  constructor(private userRepository: UserRepository) {}
 
-  constructor (
-    private userRepository: UserRepository
-  ) {}
-
-  async createUser (username: string, email: string) {
-    return this.userRepository.create(username, email);
-  }
-
-  async getUserById (id: string) {
+  async getUserById(id: string) {
     return this.userRepository.findById(id);
   }
 }

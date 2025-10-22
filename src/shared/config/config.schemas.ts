@@ -21,8 +21,8 @@ export const ConfigSchema = z.object({
   DATABASE_SYNCHRONIZE: z.coerce.boolean().default(false),
 
   // JWT
-  JWT_SECRET: z.string().optional(),
-  JWT_EXPIRES_IN: z.string().default('1h'),
+  JWT_SECRET: z.string().default('123456'),
+  JWT_EXPIRES_IN: z.enum(['1h', '12h', '24h']).default('12h'),
   JWT_REFRESH_SECRET: z.string().optional(),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
 

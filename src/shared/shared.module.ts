@@ -5,10 +5,11 @@ import { ErrorModule } from './error/error.module';
 import { LoggerService } from './logger/logger.service';
 import { ConfigModule } from './config/config.module';
 import { HttpConnectorService } from './http-conector/http-conector.service';
+import { AuthModule } from './auth/auth.module';
 
 @Global()
 @Module({
-  imports: [ErrorModule, ConfigModule],
+  imports: [ErrorModule, ConfigModule, AuthModule],
   providers: [
     {
       provide: ALS_TOKEN,
@@ -17,6 +18,13 @@ import { HttpConnectorService } from './http-conector/http-conector.service';
     LoggerService,
     HttpConnectorService,
   ],
-  exports: [ALS_TOKEN, ErrorModule, LoggerService, ConfigModule, HttpConnectorService],
+  exports: [
+    ALS_TOKEN,
+    ErrorModule,
+    LoggerService,
+    ConfigModule,
+    HttpConnectorService,
+    AuthModule,
+  ],
 })
 export class SharedModule {}

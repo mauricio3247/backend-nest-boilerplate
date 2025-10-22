@@ -1,18 +1,20 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ConfigSchema, Config, ConfigKey } from './config.schemas';
 
 @Injectable()
-export class ConfigAppService implements OnModuleInit {
+export class ConfigAppService {
   private config: Config;
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly configService: ConfigService) {
+    this.initializeConfig();
+  }
 
   /**
    * Valida y cachea todas las configuraciones al iniciar el módulo.
    * Esto garantiza que todas las variables de entorno sean válidas desde el inicio.
    */
-  onModuleInit() {
+  private initializeConfig() {
     const rawConfig: Record<string, unknown> = {};
 
     // Obtener todas las variables de entorno definidas en el schema
@@ -26,7 +28,8 @@ export class ConfigAppService implements OnModuleInit {
     try {
       this.config = ConfigSchema.parse(rawConfig);
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
+      const errorMessage =
+        error instanceof Error ? error.message : String(error);
       throw new Error(`Configuration validation failed: ${errorMessage}`);
     }
   }

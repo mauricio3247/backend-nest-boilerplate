@@ -28,7 +28,6 @@ import { ConfigAppService } from '@shared/config/config-app.service';
       useClass: HttpExceptionFilter,
     },
     AppService,
-
   ],
 })
 export class AppModule implements NestModule {
